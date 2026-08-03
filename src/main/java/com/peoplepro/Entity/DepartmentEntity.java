@@ -1,6 +1,5 @@
 package com.peoplepro.Entity;
 
-import com.peoplepro.CustomAnnotation.Audiatable;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EntityListeners;
@@ -12,6 +11,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import kals.com.core.entity.AuditEntity;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -29,9 +29,8 @@ import java.util.List;
 @Builder
 @Getter
 @Setter
-@Audiatable
 @EntityListeners(value = AuditingEntityListener.class)
-public class DepartmentEntity {
+public class DepartmentEntity extends AuditEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -45,7 +44,5 @@ public class DepartmentEntity {
 
     @OneToMany(mappedBy = "department")
     private List<EmployeeEntity> employees;
-
-    private Long noOfTeamMembers;
 
 }

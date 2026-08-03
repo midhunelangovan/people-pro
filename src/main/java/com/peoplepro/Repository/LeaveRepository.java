@@ -1,17 +1,14 @@
 package com.peoplepro.Repository;
 
 import com.peoplepro.Entity.LeaveEntity;
-import com.peoplepro.Utils.CommonSpecification;
+import kals.com.core.repository.AbstractBaseRepository;
+import kals.com.core.specification.CommonSpecification;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
-import org.springframework.stereotype.Repository;
 
 
-@Repository
-public interface LeaveRepository extends JpaRepository<LeaveEntity, Long>, JpaSpecificationExecutor<LeaveEntity> {
+public interface LeaveRepository extends AbstractBaseRepository<LeaveEntity, Long> {
 
-    Page findAllByEmployeeId(Long employeeId, CommonSpecification specification, Pageable pageable);
+    Page<LeaveEntity> findAllByEmployeeId(Long employeeId, CommonSpecification<LeaveEntity> specification, Pageable pageable);
 
 }

@@ -10,6 +10,10 @@ CREATE TABLE `employee`(
     `status` VARCHAR(50),
     `join_date` TIMESTAMP,
     `reporting_to_id`  BIGINT,
+    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    `modified_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    `created_by` VARCHAR(100) NOT NULL,
+    `modified_by` VARCHAR(100) NOT NULL,
     PRIMARY KEY (`id`),
     CONSTRAINT `unique_email_employee` UNIQUE KEY (`email`),
     CONSTRAINT `fk_ukieusyhdbjebfwubiwbfi`  FOREIGN KEY (`department_id`)

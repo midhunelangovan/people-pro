@@ -1,10 +1,7 @@
 package com.peoplepro.Repository;
 
 import com.peoplepro.Entity.EmployeeEntity;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
-import org.springframework.stereotype.Repository;
+import kals.com.core.repository.AbstractBaseRepository;
 
-@Repository
-public interface EmployeeRepository extends JpaRepository<EmployeeEntity, Long>, JpaSpecificationExecutor<EmployeeEntity> {
+public interface EmployeeRepository extends AbstractBaseRepository<EmployeeEntity, Long> {
 }

@@ -1,13 +1,10 @@
 package com.peoplepro.Repository;
 
 import com.peoplepro.Entity.HolidayEntity;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
-import org.springframework.stereotype.Repository;
+import kals.com.core.repository.AbstractBaseRepository;
 
 import java.time.ZonedDateTime;
 
-@Repository
-public interface HolidayRepository extends JpaRepository<HolidayEntity,Long>, JpaSpecificationExecutor<HolidayEntity> {
+public interface HolidayRepository extends AbstractBaseRepository<HolidayEntity, Long> {
     HolidayEntity findHolidayByDate(ZonedDateTime date);
 }

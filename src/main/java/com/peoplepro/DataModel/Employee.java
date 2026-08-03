@@ -1,8 +1,10 @@
 package com.peoplepro.DataModel;
 
 import com.peoplepro.Enum.EmployeeStatus;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import kals.com.core.model.Audit;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -11,12 +13,19 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class Employee {
+public class Employee extends Audit {
 
     private Long id;
+    
+    @NotBlank(message = "First name is mandatory")
     private String firstName;
+    
     private String lastName;
+    
+    @NotBlank(message = "Email is mandatory")
+    @Email(message = "Email should be valid")
     private String email;
+    
     private String userRole;
     private String mobileNumber;
     private String designation;

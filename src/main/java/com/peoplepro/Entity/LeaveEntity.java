@@ -9,6 +9,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import kals.com.core.entity.AuditEntity;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -24,7 +25,7 @@ import java.time.ZonedDateTime;
 @NoArgsConstructor
 @Builder
 @Table(name = "leave_management")
-public class LeaveEntity {
+public class LeaveEntity extends AuditEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -37,8 +38,6 @@ public class LeaveEntity {
     private LeaveStatus status;
     @Enumerated(EnumType.STRING)
     private LeaveType leaveType;
-    private String modifiedBy;
-    private ZonedDateTime modifiedOn;
     private String comments;
 
 }

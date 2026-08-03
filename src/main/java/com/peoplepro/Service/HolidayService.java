@@ -4,66 +4,36 @@ import com.peoplepro.DataModel.Holiday;
 import com.peoplepro.Entity.HolidayEntity;
 import com.peoplepro.Mapper.HolidayMapper;
 import com.peoplepro.Repository.HolidayRepository;
-import com.peoplepro.UtilModel.PageResponse;
-import com.peoplepro.Utils.CommonSpecification;
-import com.peoplepro.Utils.PageUtil;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
+import kals.com.core.mapper.BaseMapper;
+import kals.com.core.repository.AbstractBaseRepository;
+import kals.com.core.service.AbstractCrudService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.ZonedDateTime;
-import java.util.List;
-import java.util.Optional;
 
+@Slf4j
 @Service
-public class HolidayService {
+public class HolidayService extends AbstractCrudService<HolidayEntity, Holiday, Long> {
 
-    private final HolidayMapper holidayMapper;
     private final HolidayRepository holidayRepository;
+    private final HolidayMapper holidayMapper;
 
-    public HolidayService(HolidayMapper holidayMapper, HolidayRepository holidayRepository) {
-        this.holidayMapper = holidayMapper;
+    public HolidayService(AbstractBaseRepository<HolidayEntity, Long> repository, BaseMapper<HolidayEntity, Holiday> mapper, HolidayRepository holidayRepository, HolidayMapper holidayMapper) {
+        super(repository, mapper);
         this.holidayRepository = holidayRepository;
+        this.holidayMapper = holidayMapper;
     }
 
-    public PageResponse<Holiday> getAllHolidays(String query, Pageable pageable) {
-
-        pageable = pageable.withPage(PageUtil.calculatePageNumber(pageable));
-        CommonSpecification<HolidayEntity> specification = new CommonSpecification<>(query);
-        Page<HolidayEntity> holidayPage = holidayRepository.findAll(specification, pageable);
-        List<Holiday> holidays = holidayMapper.toDtoList(holidayPage.getContent());
-        PageResponse<Holiday> holidayPageResponse = new PageResponse<>();
-        holidayPageResponse.setPage(PageUtil.buildPageResponse(holidayPage));
-        holidayPageResponse.setContent(holidays);
-        return holidayPageResponse;
-
-    }
-
-    public Holiday getHolidayById(Long holidayId) {
-        Optional<HolidayEntity> holidayEntity = holidayRepository.findById(holidayId);
-        return holidayEntity.map(holidayMapper::toDto).orElse(null);
-    }
-
-    public Holiday getHolidayByDate(ZonedDateTime date){
+    public Holiday getHolidayByDate(ZonedDateTime date) {
+        log.info("Fetching holiday for date: {}", date);
         HolidayEntity holidayEntity = holidayRepository.findHolidayByDate(date);
         return holidayMapper.toDto(holidayEntity);
     }
 
-    public Holiday createHoliday(Holiday holiday) {
-        HolidayEntity holidayEntity = holidayMapper.toEntity(holiday);
-        return holidayMapper.toDto(holidayRepository.save(holidayEntity));
-    }
-
-    public Holiday updateHoliday(Holiday holiday, Long holidayId) {
-        if (holidayRepository.findById(holidayId).isPresent()) {
-            HolidayEntity holidayEntity = holidayMapper.toEntity(holiday);
-            return holidayMapper.toDto(holidayRepository.save(holidayEntity));
-        }
-        return null;
-    }
-
-    public void deleteHoliday(Long holidayId) {
-        holidayRepository.deleteById(holidayId);
+    @Override
+    public void beforeUpdate(Long id, Holiday dto) {
+        dto.setId(id);
     }
 
 }

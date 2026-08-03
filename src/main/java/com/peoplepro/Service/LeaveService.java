@@ -4,28 +4,31 @@ import com.peoplepro.DataModel.Employee;
 import com.peoplepro.DataModel.Leave;
 import com.peoplepro.Entity.LeaveEntity;
 import com.peoplepro.Enum.LeaveStatus;
-import com.peoplepro.ExceptionHandler.Exceptions.AccessDeniedException;
-import com.peoplepro.ExceptionHandler.Exceptions.DataIntegrityViolationException;
-import com.peoplepro.ExceptionHandler.Exceptions.DataValidationException;
-import com.peoplepro.ExceptionHandler.Exceptions.ResourceNotFoundException;
 import com.peoplepro.Mapper.LeaveMapper;
 import com.peoplepro.Repository.LeaveRepository;
-import com.peoplepro.UtilModel.PageResponse;
-import com.peoplepro.Utils.CommonSpecification;
-import com.peoplepro.Utils.PageUtil;
+import kals.com.core.exception.Exceptions.AccessDeniedException;
+import kals.com.core.exception.Exceptions.DataIntegrityViolationException;
+import kals.com.core.exception.Exceptions.DataValidationException;
+import kals.com.core.exception.Exceptions.ResourceNotFoundException;
+import kals.com.core.model.PageResponse;
+import kals.com.core.service.AbstractCrudService;
+import kals.com.core.specification.CommonSpecification;
+import kals.com.core.utility.PageUtil;
+import kals.com.core.utility.UserUtil;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
-import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
+@Slf4j
 @Service
-public class LeaveService {
+public class LeaveService extends AbstractCrudService<LeaveEntity, Leave, Long> {
 
     private final LeaveRepository leaveRepository;
     private final LeaveMapper leaveMapper;
@@ -33,38 +36,26 @@ public class LeaveService {
     private final HolidayService holidayService;
 
     public LeaveService(LeaveRepository leaveRepository, LeaveMapper leaveMapper, EmployeeService employeeService, HolidayService holidayService) {
+        super(leaveRepository, leaveMapper);
         this.leaveRepository = leaveRepository;
         this.leaveMapper = leaveMapper;
         this.employeeService = employeeService;
         this.holidayService = holidayService;
     }
 
-    public PageResponse<Leave> getAll(String query, Pageable pageable) {
-        pageable = pageable.withPage(PageUtil.calculatePageNumber(pageable));
-        CommonSpecification<LeaveEntity> specification = new CommonSpecification<>(query);
-
-        Page<LeaveEntity> leaveEntityPage = leaveRepository.findAll(specification, pageable);
-        List<Leave> leaveList = leaveMapper.toDtoList(leaveEntityPage.getContent());
-
-        PageResponse<Leave> leavePageResponse = new PageResponse<>();
-        leavePageResponse.setPage(PageUtil.buildPageResponse(leaveEntityPage));
-        leavePageResponse.setContent(leaveList);
-
-        return leavePageResponse;
-    }
 
     public PageResponse<Leave> getAllLeaveByEmployeeId(Long employeeId, String query, Pageable pageable) {
-        pageable = pageable.withPage(PageUtil.calculatePageNumber(pageable));
-        CommonSpecification<LeaveEntity> specification = new CommonSpecification<>(query);
+        kals.com.core.specification.CommonSpecification<LeaveEntity> specification = new CommonSpecification<>(query);
         Page<LeaveEntity> leaveEntityPage = leaveRepository.findAllByEmployeeId(employeeId, specification, pageable);
         List<Leave> leaveList = leaveMapper.toDtoList(leaveEntityPage.getContent());
         PageResponse<Leave> leavePageResponse = new PageResponse<>();
-        leavePageResponse.setPage(PageUtil.buildPageResponse(leaveEntityPage));
+        leavePageResponse.setPage(PageUtil.convertRawPageToPageDomain(leaveEntityPage));
         leavePageResponse.setContent(leaveList);
         return leavePageResponse;
     }
 
     public Leave applyLeave(Leave leave) {
+        log.info("Applying leave for employee ID: {}", leave.getEmployeeId());
         //Business Level validation for leave
         validLeave(leave);
         LeaveEntity leaveEntity = leaveMapper.toEntity(leave);
@@ -76,7 +67,7 @@ public class LeaveService {
 
     private void validLeave(Leave leave) {
         if (holidayService.getHolidayByDate(leave.getFromDate()) != null) {
-            throw new DataValidationException("LEAVE_005");
+            throw new kals.com.core.exception.Exceptions.DataValidationException("LEAVE_005");
         }
         if (leave.getFromDate().isAfter(leave.getToDate())) {
             throw new DataValidationException("LEAVE_004");
@@ -84,6 +75,7 @@ public class LeaveService {
     }
 
     public Leave cancelLeave(Long id) {
+        log.info("Cancelling leave ID: {}", id);
         Optional<LeaveEntity> leaveEntityOptional = leaveRepository.findById(id);
         if (leaveEntityOptional.isPresent()) {
             LeaveEntity leaveEntity = leaveEntityOptional.get();
@@ -95,8 +87,10 @@ public class LeaveService {
     }
 
 
-    public Leave updateLeave(Long teamLeadId, Long leaveId, Map<String, Object> updateLeavePayload) {
-        Employee employee = employeeService.getEmployeeById(teamLeadId);
+    public Leave updateLeave(Long leaveId, Map<String, Object> updateLeavePayload) {
+        Long teamLeadId = UserUtil.getUserId();
+        log.info("Team Lead ID {} is attempting to update leave ID {}", teamLeadId, leaveId);
+        Employee employee = employeeService.getById(teamLeadId);
         isValidTeamLead(employee);
         Optional<LeaveEntity> leaveEntityOptional = leaveRepository.findById(leaveId);
         String status = (String) updateLeavePayload.get("status");
@@ -138,7 +132,6 @@ public class LeaveService {
                 throw new DataValidationException("LEAVE_002");
             }
             leaveEntity.setModifiedBy(employeeDetails.getFirstName() + employeeDetails.getLastName());
-            leaveEntity.setModifiedOn(ZonedDateTime.now());
         }
     }
 
@@ -164,6 +157,12 @@ public class LeaveService {
 
     private void approveLeave(LeaveEntity leaveEntity) {
         leaveEntity.setStatus(LeaveStatus.APPROVED);
+    }
+
+
+    @Override
+    public void beforeUpdate(Long id, Leave dto) {
+        dto.setId(id);
     }
 
 }

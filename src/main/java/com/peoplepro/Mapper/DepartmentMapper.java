@@ -4,6 +4,7 @@ import com.peoplepro.DataModel.Department;
 import com.peoplepro.DataModel.Employee;
 import com.peoplepro.Entity.DepartmentEntity;
 import com.peoplepro.Entity.EmployeeEntity;
+import kals.com.core.mapper.BaseMapper;
 import org.mapstruct.AfterMapping;
 import org.mapstruct.Builder;
 import org.mapstruct.Mapper;
@@ -14,20 +15,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Mapper(componentModel = "spring", builder = @Builder(disableBuilder = true))
-public abstract class DepartmentMapper {
-
-    public abstract DepartmentEntity toEntity(Department department);
-
-    @Mapping(target = "employees", ignore = true)
-    @Mapping(target = "teamLead.department", ignore = true)
-    public abstract Department toDto(DepartmentEntity departmentEntity);
-
-    public abstract List<Department> toDtoList(List<DepartmentEntity> departmentEntityList);
-
-    public abstract List<DepartmentEntity> toEntityList(List<Department> departmentList);
+public interface  DepartmentMapper extends BaseMapper<DepartmentEntity, Department> {
 
     @AfterMapping
-    protected Department afterMappingToDto(@MappingTarget Department department, DepartmentEntity departmentEntity) {
+    default Department afterMappingToDto(@MappingTarget Department department, DepartmentEntity departmentEntity) {
         if (departmentEntity.getEmployees() != null) {
             List<Employee> employeeList = new ArrayList<>();
             for (EmployeeEntity employeeEntity : departmentEntity.getEmployees()) {

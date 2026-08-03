@@ -2,15 +2,14 @@ package com.peoplepro.Repository;
 
 import com.peoplepro.Entity.DepartmentEntity;
 import com.peoplepro.SummaryModel.DepartmentSummary;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import kals.com.core.repository.AbstractBaseRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
 @Repository
-public interface DepartmentRepository extends JpaRepository<DepartmentEntity, Long>, JpaSpecificationExecutor<DepartmentEntity> {
+public interface DepartmentRepository extends AbstractBaseRepository<DepartmentEntity, Long> {
 
     DepartmentEntity findByName(String name);
 
