@@ -4,9 +4,9 @@ import com.peoplepro.DataModel.Department;
 import com.peoplepro.Entity.DepartmentEntity;
 import com.peoplepro.Repository.DepartmentRepository;
 import com.peoplepro.SummaryModel.DepartmentSummary;
-import kals.com.core.mapper.BaseMapper;
-import kals.com.core.repository.AbstractBaseRepository;
-import kals.com.core.service.AbstractCrudService;
+import io.kals.core.mapper.BaseMapper;
+import io.kals.core.repository.AbstractBaseRepository;
+import io.kals.core.service.AbstractCrudService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 

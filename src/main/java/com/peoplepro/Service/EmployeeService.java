@@ -4,11 +4,11 @@ import com.peoplepro.DataModel.Employee;
 import com.peoplepro.Entity.EmployeeEntity;
 import com.peoplepro.Mapper.EmployeeMapper;
 import com.peoplepro.Repository.EmployeeRepository;
-import kals.com.core.exception.Exceptions.ResourceNotFoundException;
-import kals.com.core.mapper.BaseMapper;
-import kals.com.core.repository.AbstractBaseRepository;
-import kals.com.core.service.AbstractCrudService;
-import kals.com.core.utility.UserUtil;
+import io.kals.core.exception.Exceptions.ResourceNotFoundException;
+import io.kals.core.mapper.BaseMapper;
+import io.kals.core.repository.AbstractBaseRepository;
+import io.kals.core.service.AbstractCrudService;
+import io.kals.core.utility.UserUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 

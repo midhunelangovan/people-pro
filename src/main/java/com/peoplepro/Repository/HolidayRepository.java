@@ -1,7 +1,7 @@
 package com.peoplepro.Repository;
 
 import com.peoplepro.Entity.HolidayEntity;
-import kals.com.core.repository.AbstractBaseRepository;
+import io.kals.core.repository.AbstractBaseRepository;
 
 import java.time.ZonedDateTime;
 

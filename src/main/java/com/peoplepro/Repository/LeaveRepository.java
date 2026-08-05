@@ -1,8 +1,8 @@
 package com.peoplepro.Repository;
 
 import com.peoplepro.Entity.LeaveEntity;
-import kals.com.core.repository.AbstractBaseRepository;
-import kals.com.core.specification.CommonSpecification;
+import io.kals.core.repository.AbstractBaseRepository;
+import io.kals.core.specification.CommonSpecification;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 

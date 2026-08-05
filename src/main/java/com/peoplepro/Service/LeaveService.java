@@ -6,15 +6,15 @@ import com.peoplepro.Entity.LeaveEntity;
 import com.peoplepro.Enum.LeaveStatus;
 import com.peoplepro.Mapper.LeaveMapper;
 import com.peoplepro.Repository.LeaveRepository;
-import kals.com.core.exception.Exceptions.AccessDeniedException;
-import kals.com.core.exception.Exceptions.DataIntegrityViolationException;
-import kals.com.core.exception.Exceptions.DataValidationException;
-import kals.com.core.exception.Exceptions.ResourceNotFoundException;
-import kals.com.core.model.PageResponse;
-import kals.com.core.service.AbstractCrudService;
-import kals.com.core.specification.CommonSpecification;
-import kals.com.core.utility.PageUtil;
-import kals.com.core.utility.UserUtil;
+import io.kals.core.exception.Exceptions.AccessDeniedException;
+import io.kals.core.exception.Exceptions.DataIntegrityViolationException;
+import io.kals.core.exception.Exceptions.DataValidationException;
+import io.kals.core.exception.Exceptions.ResourceNotFoundException;
+import io.kals.core.model.PageResponse;
+import io.kals.core.service.AbstractCrudService;
+import io.kals.core.specification.CommonSpecification;
+import io.kals.core.utility.PageUtil;
+import io.kals.core.utility.UserUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -45,7 +45,7 @@ public class LeaveService extends AbstractCrudService<LeaveEntity, Leave, Long> 
 
 
     public PageResponse<Leave> getAllLeaveByEmployeeId(Long employeeId, String query, Pageable pageable) {
-        kals.com.core.specification.CommonSpecification<LeaveEntity> specification = new CommonSpecification<>(query);
+        io.kals.core.specification.CommonSpecification<LeaveEntity> specification = new CommonSpecification<>(query);
         Page<LeaveEntity> leaveEntityPage = leaveRepository.findAllByEmployeeId(employeeId, specification, pageable);
         List<Leave> leaveList = leaveMapper.toDtoList(leaveEntityPage.getContent());
         PageResponse<Leave> leavePageResponse = new PageResponse<>();
@@ -67,7 +67,7 @@ public class LeaveService extends AbstractCrudService<LeaveEntity, Leave, Long> 
 
     private void validLeave(Leave leave) {
         if (holidayService.getHolidayByDate(leave.getFromDate()) != null) {
-            throw new kals.com.core.exception.Exceptions.DataValidationException("LEAVE_005");
+            throw new io.kals.core.exception.Exceptions.DataValidationException("LEAVE_005");
         }
         if (leave.getFromDate().isAfter(leave.getToDate())) {
             throw new DataValidationException("LEAVE_004");

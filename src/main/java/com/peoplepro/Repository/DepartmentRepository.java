@@ -2,7 +2,7 @@ package com.peoplepro.Repository;
 
 import com.peoplepro.Entity.DepartmentEntity;
 import com.peoplepro.SummaryModel.DepartmentSummary;
-import kals.com.core.repository.AbstractBaseRepository;
+import io.kals.core.repository.AbstractBaseRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 

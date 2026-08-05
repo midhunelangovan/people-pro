@@ -2,7 +2,7 @@ package com.peoplepro.Mapper;
 
 import com.peoplepro.DataModel.Leave;
 import com.peoplepro.Entity.LeaveEntity;
-import kals.com.core.mapper.BaseMapper;
+import io.kals.core.mapper.BaseMapper;
 import org.mapstruct.Mapper;
 
 

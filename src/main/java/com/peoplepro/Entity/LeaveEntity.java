@@ -9,7 +9,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import kals.com.core.entity.AuditEntity;
+import io.kals.core.entity.AuditEntity;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;

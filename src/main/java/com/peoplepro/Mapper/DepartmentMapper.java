@@ -4,11 +4,10 @@ import com.peoplepro.DataModel.Department;
 import com.peoplepro.DataModel.Employee;
 import com.peoplepro.Entity.DepartmentEntity;
 import com.peoplepro.Entity.EmployeeEntity;
-import kals.com.core.mapper.BaseMapper;
+import io.kals.core.mapper.BaseMapper;
 import org.mapstruct.AfterMapping;
 import org.mapstruct.Builder;
 import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
 import java.util.ArrayList;

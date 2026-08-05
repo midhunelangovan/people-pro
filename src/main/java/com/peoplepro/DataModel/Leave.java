@@ -2,7 +2,7 @@ package com.peoplepro.DataModel;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import kals.com.core.model.Audit;
+import io.kals.core.model.Audit;
 import lombok.Getter;
 import lombok.Setter;
 

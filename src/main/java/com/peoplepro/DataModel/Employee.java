@@ -3,7 +3,7 @@ package com.peoplepro.DataModel;
 import com.peoplepro.Enum.EmployeeStatus;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import kals.com.core.model.Audit;
+import io.kals.core.model.Audit;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

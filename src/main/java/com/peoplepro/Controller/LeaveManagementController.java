@@ -2,7 +2,7 @@ package com.peoplepro.Controller;
 
 import com.peoplepro.DataModel.Leave;
 import com.peoplepro.Service.LeaveService;
-import kals.com.core.model.PageResponse;
+import io.kals.core.model.PageResponse;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Pageable;
